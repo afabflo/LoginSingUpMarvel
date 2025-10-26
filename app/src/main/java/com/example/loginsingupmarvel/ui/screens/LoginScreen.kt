@@ -1,5 +1,6 @@
 package com.example.loginsingupmarvel.ui.screens
 
+import android.widget.Space
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,10 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -56,7 +61,9 @@ fun LoginContent(modifier: Modifier = Modifier) {
     var password by remember { mutableStateOf(value = "")}
     var rememberMe by remember { mutableStateOf(value=false) }
     val scrollState = rememberScrollState()
-
+    var selectUser by remember { mutableStateOf("User") }
+    var notifyAlerts by remember { mutableStateOf(false) }
+    var acceptTerms by remember { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().verticalScroll(scrollState)) {
         HeaderBox()
         Column(
@@ -75,11 +82,66 @@ fun LoginContent(modifier: Modifier = Modifier) {
             )
             EmailField(email, onChange = {email=it})
             PasswordField(password,onChange = {password=it})
+            SelectUser(selectUser, onSelectChange = {selectUser = it})
+            NotifyAccept(notifyAlerts = notifyAlerts, onCheckedChange = {notifyAlerts = it})
+            AcceptTermsAccount(acceptTerms, onCheckedChange = {acceptTerms = it})
             RememberForgot(rememberMe, onChecked = {rememberMe=it}, onForgotPassword = {})
             LoginButton(onLogin = {}, onLogniGoogle = {})
             SingUp(onSingUp = {})
         }
     }
+}
+
+@Composable
+fun AcceptTermsAccount(accepted : Boolean,onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        modifier =  Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ){
+        Checkbox(
+            checked = accepted,
+            onCheckedChange = {onCheckedChange(it)}
+        )
+        Text("Aceptas los terminos de la cuenta")
+    }
+}
+
+@Composable
+fun NotifyAccept(notifyAlerts : Boolean,onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ){
+        Text("Recibir noticias y ofertas")
+        Switch(
+            checked = notifyAlerts,
+            onCheckedChange = {onCheckedChange(it)},
+            colors = SwitchDefaults.colors(MaterialTheme.colorScheme.primary,Color.White)
+        )
+    }
+}
+
+@Composable
+fun SelectUser(selectUser : String, onSelectChange:(String)-> Unit) {
+  Row(verticalAlignment = Alignment.CenterVertically) {
+      RadioButton(
+          selected = selectUser == "User",
+          onClick = {onSelectChange("User")},
+          colors = RadioButtonDefaults.colors(
+              MaterialTheme.colorScheme.primary
+          )
+      )
+      Text("User")
+      Spacer(modifier = Modifier.width(16.dp))
+      RadioButton(
+         selected = selectUser == "Administrador",
+          onClick = {onSelectChange("Administrador")},
+          colors = RadioButtonDefaults.colors(MaterialTheme.colorScheme.primary)
+      )
+      Text("Administrador")
+
+  }
 }
 
 @Composable
