@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">LoginSingUpMarvel</string>
+    <string name="marvel">MARVEL</string>
+    <string name="imgMarvel">Imagen de marvel\n</string>
+    <string name="welcome_back">Bienvenido de nuevo</string>
+    <string name="account_details">Introduce datos de la cuenta</string>
+    <string name="email_adress">Email</string>
+    <string name="email_address">Email\n</string>
+    <string name="password">Contraseña\n</string>
+    <string name="rember_me">Recuerdame</string>
+    <string name="forgotpassword">Has olvidado tu contraseña?</string>
+    <string name="login_google">Inicio de sesion con Google</string>
+    <string name="login">Iniciar Sesion</string>
+    <string name="NoAccount">¿Aún no tienes cuenta?</string>
+    <string name="sing_up">Crea tu cuenta</string>
+    <string name="email_format_error">Error en el patron de email</string>
+    <string name="password_visibleOFF">Visualizar contraseña deshabilitado</string>
+    <string name="password_visible">Icono de la contraseña habilitado</string>
+</resources>
